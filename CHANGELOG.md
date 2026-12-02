@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.7.1 — work-in-progress checkpoint
+
+- **Duplicate plugin name validation** (backend/app/main.py): Added check for duplicate plugin names in marketplace.json to prevent routing conflicts. The `validate_marketplace()` function now detects and raises ValidationError if any plugin names are duplicated.
+
 ## 1.7.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -19,6 +27,8 @@ Partial code published for continued development. Known issues: STATUS.md.
 ### Completed This Round
 
 - **Enhanced schema validation** (backend/app/main.py): Added category-aware validation ensuring LSP plugins have `lspServers` config and MCP plugins have `mcpServers` config. Prevents runtime failures from misconfigured plugins.
+
+- **Duplicate plugin name validation** (backend/app/main.py): Added check for duplicate plugin names in marketplace.json to prevent routing conflicts. The `validate_marketplace()` function now detects and raises ValidationError if any plugin names are duplicated.
 
 ## 1.4.0 — work-in-progress checkpoint
 
