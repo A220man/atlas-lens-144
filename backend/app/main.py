@@ -66,7 +66,15 @@ def validate_marketplace(path: Path):
             raise ValidationError(
                 f"Plugin '{plugin['name']}' has category 'mcp' but is missing 'mcpServers' configuration"
             )
-    
+
+    # Ensure all plugin names are unique to prevent routing conflicts
+    plugin_names = [p["name"] for p in data["plugins"]]
+    if len(plugin_names) != len(set(plugin_names)):
+        duplicates = {name for name in plugin_names if plugin_names.count(name) > 1}
+        raise ValidationError(
+            f"Plugin marketplace has duplicate names: {duplicates}"
+        )
+
     return data
 
 
