@@ -67,6 +67,15 @@ def validate_marketplace(path: Path):
                 f"Plugin '{plugin['name']}' has category 'mcp' but is missing 'mcpServers' configuration"
             )
 
+        # Bidirectional validation: if server config is present, category must match
+        if has_lsp and category != "lsp":
+            raise ValidationError(
+                f"Plugin '{plugin['name']}' has lspServers but category is '{category}', expected 'lsp'"
+            )
+        if has_mcp and category != "mcp":
+            raise ValidationError(
+                f"Plugin '{plugin['name']}' has mcpServers but category is '{category}', expected 'mcp'"
+            )
     # Ensure all plugin names are unique to prevent routing conflicts
     plugin_names = [p["name"] for p in data["plugins"]]
     if len(plugin_names) != len(set(plugin_names)):
