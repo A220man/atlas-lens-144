@@ -1,8 +1,18 @@
 # Changelog
 
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.8.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+### 1.8.1 — validation fix
+
+- **Category-config consistency validation** (backend/app/main.py): Added bidirectional validation ensuring that if `lspServers` is present, the plugin category must be "lsp", and if `mcpServers` is present, the category must be "mcp". This prevents misconfigured plugins from passing schema validation and failing at runtime.
+
+- **Enhanced schema validation** (backend/app/main.py): Added category-aware validation check that catches misaligned server config and plugin categories, preventing runtime failures from misconfigured plugins.
 
 ## 1.7.1 — work-in-progress checkpoint
 
