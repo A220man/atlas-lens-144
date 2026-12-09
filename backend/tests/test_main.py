@@ -140,7 +140,15 @@ def test_all_plugins_have_valid_server_config():
         if category == "lsp":
             assert "lspServers" in plugin, f"{name}: missing lspServers"
             assert len(plugin["lspServers"]) > 0, f"{name}: lspServers is empty"
+            # Verify each LSP server config has required fields
+            for server_name, server_config in plugin["lspServers"].items():
+                assert "command" in server_config, f"{name}/{server_name}: missing command in lspServers"
+                assert "transport" in server_config, f"{name}/{server_name}: missing transport in lspServers"
         if category == "mcp":
             assert "mcpServers" in plugin, f"{name}: missing mcpServers"
             assert len(plugin["mcpServers"]) > 0, f"{name}: mcpServers is empty"
+            # Verify each MCP server config has required fields
+            for server_name, server_config in plugin["mcpServers"].items():
+                assert "command" in server_config, f"{name}/{server_name}: missing command in mcpServers"
+                assert "transport" in server_config, f"{name}/{server_name}: missing transport in mcpServers"
 
