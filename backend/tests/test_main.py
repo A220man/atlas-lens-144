@@ -77,10 +77,14 @@ def test_get_nonexistent_plugin():
     assert response.status_code == 404
 
 def test_validate_endpoint():
+    """Test that marketplace.json validates successfully."""
     response = client.post("/api/validate", json={"file_path": "marketplace.json"})
-    # Should either succeed (200) or fail with validation error (400)
-    assert response.status_code in (200, 400)
-
+    # Valid marketplace.json should succeed with 200
+    assert response.status_code == 200
+    # Verify response structure
+    assert "valid" in response.json()
+    assert response.json()["valid"] is True
+ 
 def test_marketplace_has_vue_volar():
     """Test that vue-volar plugin exists (issue #232)"""
     response = client.get("/api/plugins")
